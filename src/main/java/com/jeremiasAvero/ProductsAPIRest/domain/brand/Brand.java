@@ -13,7 +13,7 @@ import java.util.List;
 @Table(name = "brands")
 @NoArgsConstructor
 @AllArgsConstructor
-@Getter
+
 @Setter
 public class Brand {
     @Id
@@ -24,4 +24,20 @@ public class Brand {
 
     @OneToMany(mappedBy = "brand")
     private List<Product> product;
+
+    public String getName(){
+        return this.name;
+    }
+    public Long getId(){
+        return this.id;
+    }
+
+    public void setId(Long id){
+        this.id = id;
+    }
+    public void setName(String name){
+        this.name = name;
+    }
+
+
 }
