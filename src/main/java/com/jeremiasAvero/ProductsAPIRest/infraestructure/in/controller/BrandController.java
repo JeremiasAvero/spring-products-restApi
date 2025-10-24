@@ -14,6 +14,7 @@ import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.mapper.BrandWebMappe
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.mapper.ProductWebMapper;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,10 +36,12 @@ public class BrandController {
     }
 
     @PostMapping
-    public ResponseEntity<BrandResponseDto> create(
+    public ResponseEntity<?> create(
             @Valid @RequestBody CreateBrandRequestDto req){
-        var existing = brandService.findByName(req.getName());
-        if(existing != null) return  ResponseEntity.badRequest().body({message alereader exists});
+//        var existing = brandService.findByName(req.getName());
+//        if(existing != null) {
+//            return  ResponseEntity.status(HttpStatus.CONFLICT).body(new Error("BRAND_ALREADY_EXISTS"));
+//        }
         var entity = mapper.toEntity(req);
         var saved = brandService.save(entity);
         return ResponseEntity.status(201).body(mapper.toResponseDto(saved));
@@ -47,12 +50,10 @@ public class BrandController {
     public ResponseEntity<BrandResponseDto> update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateBrandRequestDto req) {
-        var existing = productService.findById(id); // o 404 si no existe
-        var category = categoryService.findById(req.getCategoryId());
-        var brand = brandService.findById(req.getBrandId());
+        var existing = brandService.findById(id); // o 404 si no existe
 
-        mapper.updateEntity(existing, req, category, brand);
-        var saved = productService.save(existing);
+        mapper.updateEntity(existing, req);
+        var saved = brandService.save(existing);
         return ResponseEntity.ok(mapper.toResponseDto(saved));
     }
 }

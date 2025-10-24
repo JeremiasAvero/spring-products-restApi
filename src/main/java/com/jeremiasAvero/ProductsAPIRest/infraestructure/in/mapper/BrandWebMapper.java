@@ -5,6 +5,7 @@ import com.jeremiasAvero.ProductsAPIRest.domain.category.Category;
 import com.jeremiasAvero.ProductsAPIRest.domain.product.Product;
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.brand.BrandResponseDto;
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.brand.CreateBrandRequestDto;
+import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.brand.UpdateBrandRequestDto;
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.product.CreateProductRequestDto;
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.product.ProductResponseDto;
 import com.jeremiasAvero.ProductsAPIRest.infraestructure.in.dto.product.UpdateProductRequestDto;
@@ -44,7 +45,7 @@ public class BrandWebMapper {
     }
 
     public void updateEntity(Brand target,
-                             UpdateProductRequestDto req
+                             UpdateBrandRequestDto req
                              ) {
         if (target == null || req == null) return;
         target.setName(req.getName());

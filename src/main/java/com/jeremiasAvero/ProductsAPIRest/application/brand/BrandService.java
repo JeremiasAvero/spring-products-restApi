@@ -27,7 +27,7 @@ public class BrandService {
     @Transactional(readOnly = true)
     public Brand findById(Long id) {
         return repo.findById(id)
-                .orElseThrow(() -> new BrandNotFoundException(id));
+                .orElseThrow(() -> new BrandNotFoundException(id, ""));
     }
     @Transactional(readOnly = true)
     public Brand findByName(String name) {
@@ -42,7 +42,7 @@ public class BrandService {
     @Transactional
     public Brand update(Long id, Brand brand) {
         Brand existing = repo.findById(id)
-                .orElseThrow(() -> new BrandNotFoundException(id));
+                .orElseThrow(() -> new BrandNotFoundException(id, ""));
 
         existing.setName(brand.getName());
         return repo.update(id, existing);
@@ -51,7 +51,7 @@ public class BrandService {
     @Transactional
     public void deleteById(Long id) {
         if (repo.findById(id).isEmpty()) {
-            throw new BrandNotFoundException(id);
+            throw new BrandNotFoundException(id, "");
         }
         repo.deleteById(id);
     }

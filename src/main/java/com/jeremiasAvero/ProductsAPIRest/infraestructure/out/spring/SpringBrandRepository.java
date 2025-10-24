@@ -42,4 +42,10 @@ public class SpringBrandRepository implements BrandRepository {
     public void deleteById(Long id) {
         repo.deleteById(id);
     }
+
+	@Override
+	public Optional<Brand> findByName(String name) {
+		// TODO Auto-generated method stub
+		return Optional.empty();
+	}
 }
