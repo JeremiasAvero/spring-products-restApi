@@ -29,6 +29,11 @@ public class BrandService {
         return repo.findById(id)
                 .orElseThrow(() -> new BrandNotFoundException(id));
     }
+    @Transactional(readOnly = true)
+    public Brand findByName(String name) {
+        return repo.findByName(name)
+                .orElseThrow(() -> new BrandNotFoundException(null, name));
+    }
 
     public Brand save(Brand brand){
         return repo.save(brand);

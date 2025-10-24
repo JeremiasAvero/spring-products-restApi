@@ -10,17 +10,5 @@ import java.math.BigDecimal;
 public class CreateCategoryRequestDto {
     @NotBlank @Size(max = 200)
     private String name;
-    @Size(max = 2000)
-    private String description;
-    @NotNull @PositiveOrZero
-    private Integer stock;
-    @NotNull
-    @DecimalMin(value = "0.00", inclusive = true)
-    @Digits(integer = 13, fraction = 2)
-    private BigDecimal price;
-    @NotNull
-    private Integer categoryId;
-    @NotNull
-    private Integer brandId;
 
 }
